@@ -80,63 +80,65 @@ The backend is pre-configured to connect to the standard containerized MongoDB a
 
 ---
 
+## 🚀 Getting Started
+
+To run this project locally on your machine, follow these steps:
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/satyamgupta1200/Zangoh.git
+cd Zangoh
+```
+
+### 2. Setup & Run the Backend
+The backend handles the real-time simulation, API, and WebSocket server.
+```bash
+cd backend-starter
+npm install
+node server.js
+```
+*Note: The backend will automatically use an In-Memory MongoDB if no local instance is detected.*
+
+### 3. Setup & Run the Frontend
+The frontend provides the supervisor dashboard and intervention interface.
+```bash
+cd ../frontend-starter
+npm install
+npm start
+```
+
+### 4. Access the Workstation
+Once both servers are running, open your browser to:
+- **Frontend Dashboard**: [http://localhost:3000](http://localhost:3000)
+
+---
+
+## 🐳 Running with Docker (Alternative)
+
+If you have Docker installed, you can spin up the entire stack including the database with a single command:
+```bash
+docker-compose up -d
+```
+
+---
+
 ## 🧠 Challenges Faced & Solutions
 
 ### 1. In-Memory vs. Persistent Simulation
 
-- **Challenge**: The original simulation only existed in memory, causing "404 Not Found" errors when a supervisor tried to "Take Over" a conversation that technically didn't exist in the database.
-- **Solution**: Refactored the simulation logic to ensure every simulated conversation and message is first persisted to MongoDB before being broadcasted. This ensures 100% data integrity during interventions.
+- **Challenge**: Initial simulations only existed in memory, causing "404 Not Found" errors during interventions.
+- **Solution**: Refactored the logic to ensure every simulated event is persisted to MongoDB first, ensuring 100% data integrity.
 
 ### 2. Monitoring High-Velocity Traffic
 
-- **Challenge**: Relying on REST polling for real-time metrics (CSAT, Resolution Rate) was inefficient and caused UI lag.
-- **Solution**: Implemented **Server-Sent Events (SSE)**. This allows the server to push metric updates to the dashboard as they happen, providing a true real-time monitoring experience with minimal overhead.
+- **Challenge**: REST polling for metrics (CSAT, Resolution Rate) was inefficient.
+- **Solution**: Implemented **Server-Sent Events (SSE)** for instant, low-overhead push updates to the dashboard.
 
-### 3. Screen Real Estate Management
+### 3. Professional App-Shell UI
 
-- **Challenge**: Providing a comprehensive navigation menu vs. providing enough space for a dense 3-panel chat view.
-- **Solution**: Created a **Dynamic Adaptive Sidebar**. The UI intelligently detects the route and shrinks the menu to icons only when a supervisor is in an active "Intervention Mode," expanding it back when they return to higher-level views.
-
-### 4. Zero-Config Portability
-
-- **Challenge**: ensuring the project runs flawlessly for an evaluator who might not have MongoDB configured on their machine.
-- **Solution**: Built an **Automatic Fallback** system. The backend tries to connect to standard/Docker MongoDB first, but seamlessly spins up an internal In-Memory database if it fails. This ensures the project "just works" immediately upon download.
-
----
-
-## 📦 Submission Instructions
-
-When you are ready to submit your solution, please follow these steps:
-
-### 1. Commit your changes
-
-```bash
-git add .
-git commit -m "Final submission: Enhanced Supervisor Workstation"
-```
-
-### 2. Create the submission zip
-
-Run the following command from the **root directory** of the project to create a clean zip file (excluding dependencies):
-
-```bash
-# Windows (PowerShell)
-Compress-Archive -Path . -DestinationPath submission.zip -Force
-
-# macOS / Linux
-zip -r submission.zip . -x "node_modules/*" "*/node_modules/*" ".git/*" ".DS_Store"
-```
-
----
-
-## 📜 Submission Details
-
-- **Technology Stack**: React, Chakra UI, Node.js, Express, MongoDB, WebSockets, SSE, Web Speech API.
+- **Challenge**: Standard webpage scrolling felt unprofessional for a SaaS tool.
+- **Solution**: Implemented an "App-Shell" layout where the Header and Sidebar remain fixed while the content area scrolls independently.
 
 ---
 
 *Good luck with the evaluation! The workstation is ready for all monitoring, intervention, and configuration tasks.*
-- Check the Docker logs: `docker-compose logs `service-name``
-Ensure all services are running: docker ps
-Restart the environment if needed: docker-compose down && docker-compose up -d
-Good luck!
